@@ -22,13 +22,13 @@ export async function addExerciseAction(
   const rawDuration = formData.get('durationMin') as string
   const durationMin = rawDuration ? parseInt(rawDuration, 10) : undefined
 
-  if (isNaN(km) || km <= 0) return { error: 'Los km deben ser mayores a 0' }
+  if (isNaN(km) || km <= 0) return { error: 'Distance must be greater than 0 km' }
   if (!['morning', 'afternoon', 'evening'].includes(timeOfDay)) {
-    return { error: 'Momento del día inválido' }
+    return { error: 'Invalid time of day' }
   }
-  if (!date) return { error: 'La fecha es requerida' }
+  if (!date) return { error: 'Date is required' }
   if (durationMin !== undefined && (isNaN(durationMin) || durationMin < 1)) {
-    return { error: 'La duración debe ser al menos 1 minuto' }
+    return { error: 'Duration must be at least 1 minute' }
   }
 
   try {
@@ -42,7 +42,7 @@ export async function addExerciseAction(
       date: new Date(date),
     })
   } catch {
-    return { error: 'Error al guardar el ejercicio' }
+    return { error: 'Error saving exercise' }
   }
 
   revalidatePath('/')
@@ -60,7 +60,7 @@ export async function deleteExerciseAction(id: string): Promise<ActionResult> {
       userId: new mongoose.Types.ObjectId(session.userId),
     })
   } catch {
-    return { error: 'Error al eliminar el ejercicio' }
+    return { error: 'Error deleting exercise' }
   }
 
   revalidatePath('/')

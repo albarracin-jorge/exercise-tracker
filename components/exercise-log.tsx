@@ -15,9 +15,9 @@ import {
 } from '@/components/ui/table'
 
 const TIME_LABELS = {
-  morning: 'Mañana',
-  afternoon: 'Tarde',
-  evening: 'Noche',
+  morning: 'Morning',
+  afternoon: 'Afternoon',
+  evening: 'Evening',
 } as const
 
 const TIME_COLORS = {
@@ -52,9 +52,9 @@ export function ExerciseLog({ exercises: initial }: { exercises: ExerciseEntry[]
   if (exercises.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center gap-2">
-        <p className="text-muted-foreground">Aún no hay registros.</p>
+        <p className="text-muted-foreground">No records yet.</p>
         <p className="text-sm text-muted-foreground">
-          Pulsa &quot;Nuevo registro&quot; para añadir tu primer ejercicio.
+          Click &quot;New Record&quot; to add your first exercise.
         </p>
       </div>
     )
@@ -64,11 +64,11 @@ export function ExerciseLog({ exercises: initial }: { exercises: ExerciseEntry[]
     <Table>
       <TableHeader>
         <TableRow className="border-border/40">
-          <TableHead>Fecha</TableHead>
+          <TableHead>Date</TableHead>
           <TableHead>Km</TableHead>
-          <TableHead>Duración</TableHead>
-          <TableHead>Momento</TableHead>
-          <TableHead>Lugar</TableHead>
+          <TableHead>Duration</TableHead>
+          <TableHead>Time</TableHead>
+          <TableHead>Location</TableHead>
           <TableHead className="w-10" />
         </TableRow>
       </TableHeader>

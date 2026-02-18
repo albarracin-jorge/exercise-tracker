@@ -28,11 +28,11 @@ export function AnnualProgress({ data }: { data: MonthlyData[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Progreso Anual {year}</CardTitle>
+        <CardTitle>Annual Progress {year}</CardTitle>
         <CardDescription>
           {totalKm > 0
-            ? `${totalKm.toFixed(1)} km acumulados este año`
-            : 'Sin registros este año'}
+            ? `${totalKm.toFixed(1)} km accumulated this year`
+            : 'No records this year'}
         </CardDescription>
       </CardHeader>
       <CardContent>

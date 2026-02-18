@@ -26,12 +26,12 @@ export function ExerciseSheet() {
       <SheetTrigger asChild>
         <Button>
           <Plus className="mr-2 h-4 w-4" />
-          Nuevo registro
+          New Record
         </Button>
       </SheetTrigger>
       <SheetContent className="overflow-y-auto">
         <SheetHeader>
-          <SheetTitle>Registrar ejercicio</SheetTitle>
+          <SheetTitle>Record Exercise</SheetTitle>
         </SheetHeader>
         <ExerciseForm key={key} onSuccess={() => setOpen(false)} />
       </SheetContent>

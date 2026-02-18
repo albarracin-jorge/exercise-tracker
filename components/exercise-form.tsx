@@ -96,7 +96,7 @@ export function ExerciseForm({ onSuccess }: ExerciseFormProps) {
           name="date"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Fecha</FormLabel>
+              <FormLabel>Date</FormLabel>
               <FormControl>
                 <Input type="date" {...field} />
               </FormControl>
@@ -110,7 +110,7 @@ export function ExerciseForm({ onSuccess }: ExerciseFormProps) {
           name="km"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Kilómetros</FormLabel>
+              <FormLabel>Kilometers</FormLabel>
               <FormControl>
                 <Input
                   type="number"
@@ -131,17 +131,17 @@ export function ExerciseForm({ onSuccess }: ExerciseFormProps) {
           name="timeOfDay"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Momento del día</FormLabel>
+              <FormLabel>Time of Day</FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Selecciona…" />
+                    <SelectValue placeholder="Select…" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="morning">Mañana</SelectItem>
-                  <SelectItem value="afternoon">Tarde</SelectItem>
-                  <SelectItem value="evening">Noche</SelectItem>
+                  <SelectItem value="morning">Morning</SelectItem>
+                  <SelectItem value="afternoon">Afternoon</SelectItem>
+                  <SelectItem value="evening">Evening</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -155,8 +155,8 @@ export function ExerciseForm({ onSuccess }: ExerciseFormProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel>
-                Duración{' '}
-                <span className="text-muted-foreground font-normal">(min, opcional)</span>
+                Duration{' '}
+                <span className="text-muted-foreground font-normal">(min, optional)</span>
               </FormLabel>
               <FormControl>
                 <Input
@@ -179,11 +179,11 @@ export function ExerciseForm({ onSuccess }: ExerciseFormProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel>
-                Lugar{' '}
-                <span className="text-muted-foreground font-normal">(opcional)</span>
+                Location{' '}
+                <span className="text-muted-foreground font-normal">(optional)</span>
               </FormLabel>
               <FormControl>
-                <Input placeholder="Parque, Gym, Calle…" {...field} />
+                <Input placeholder="Park, Gym, Street…" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -195,7 +195,7 @@ export function ExerciseForm({ onSuccess }: ExerciseFormProps) {
         )}
 
         <Button type="submit" disabled={isPending} className="w-full">
-          {isPending ? 'Guardando…' : 'Guardar registro'}
+          {isPending ? 'Saving...' : 'Save Record'}
         </Button>
       </form>
     </Form>

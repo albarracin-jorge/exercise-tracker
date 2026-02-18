@@ -22,8 +22,8 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center px-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl">Crear cuenta</CardTitle>
-          <CardDescription>Regístrate para empezar a trackear tus km</CardDescription>
+        <CardTitle className="text-2xl">Create Account</CardTitle>
+        <CardDescription>Sign up to start tracking your km</CardDescription>
         </CardHeader>
         <CardContent>
           <form action={action} className="grid gap-4">
@@ -39,12 +39,12 @@ export default function RegisterPage() {
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="password">Contraseña</Label>
+              <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
                 name="password"
                 type="password"
-                placeholder="Mínimo 6 caracteres"
+                placeholder="Minimum 6 characters"
                 autoComplete="new-password"
                 required
               />
@@ -53,15 +53,15 @@ export default function RegisterPage() {
               <p className="text-sm text-destructive text-center">{state.error}</p>
             )}
             <Button type="submit" disabled={isPending} className="w-full">
-              {isPending ? 'Creando cuenta…' : 'Crear cuenta'}
+              {isPending ? 'Creating account...' : 'Create Account'}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="justify-center">
           <p className="text-sm text-muted-foreground">
-            ¿Ya tienes cuenta?{' '}
+            Already have an account?{' '}
             <Link href="/login" className="text-primary font-medium hover:underline">
-              Inicia sesión
+              Sign In
             </Link>
           </p>
         </CardFooter>

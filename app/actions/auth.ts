@@ -14,16 +14,16 @@ export async function loginAction(
   const password = formData.get('password') as string
 
   if (!email || !password) {
-    return { error: 'Email y contraseña son requeridos' }
+    return { error: 'Email and password are required' }
   }
 
   try {
     await connectDB()
     const user = await User.findOne({ email: email.toLowerCase() })
-    if (!user) return { error: 'Credenciales incorrectas' }
+    if (!user) return { error: 'Invalid credentials' }
 
     const isValid = await bcrypt.compare(password, user.password)
-    if (!isValid) return { error: 'Credenciales incorrectas' }
+    if (!isValid) return { error: 'Invalid credentials' }
 
     const token = await createToken({
       userId: user._id.toString(),
@@ -31,7 +31,7 @@ export async function loginAction(
     })
     await setAuthCookie(token)
   } catch {
-    return { error: 'Error del servidor. Inténtalo de nuevo.' }
+    return { error: 'Server error. Please try again.' }
   }
 
   redirect('/')
@@ -45,17 +45,17 @@ export async function registerAction(
   const password = formData.get('password') as string
 
   if (!email || !password) {
-    return { error: 'Email y contraseña son requeridos' }
+    return { error: 'Email and password are required' }
   }
 
   if (password.length < 6) {
-    return { error: 'La contraseña debe tener al menos 6 caracteres' }
+    return { error: 'Password must be at least 6 characters' }
   }
 
   try {
     await connectDB()
     const existing = await User.findOne({ email: email.toLowerCase() })
-    if (existing) return { error: 'Este email ya está registrado' }
+    if (existing) return { error: 'Email already registered' }
 
     const hashed = await bcrypt.hash(password, 12)
     const user = await User.create({
@@ -69,7 +69,7 @@ export async function registerAction(
     })
     await setAuthCookie(token)
   } catch {
-    return { error: 'Error del servidor. Inténtalo de nuevo.' }
+    return { error: 'Server error. Please try again.' }
   }
 
   redirect('/')

@@ -27,11 +27,11 @@ export function WeeklyProgress({ data }: { data: WeeklyData[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Progreso Semanal</CardTitle>
+        <CardTitle>Weekly Progress</CardTitle>
         <CardDescription>
           {totalKm > 0
-            ? `${totalKm.toFixed(1)} km esta semana`
-            : 'Sin registros esta semana'}
+            ? `${totalKm.toFixed(1)} km this week`
+            : 'No records this week'}
         </CardDescription>
       </CardHeader>
       <CardContent>

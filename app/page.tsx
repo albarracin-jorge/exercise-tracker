@@ -42,7 +42,7 @@ export default async function Home() {
         {/* Metrics */}
         <section>
           <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-4">
-            Métricas
+            Metrics
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <WeeklyProgress data={weekly} />
@@ -55,7 +55,7 @@ export default async function Home() {
         <section>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-              Registros
+              Records
             </h2>
             <ExerciseSheet />
           </div>

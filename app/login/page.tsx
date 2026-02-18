@@ -22,8 +22,8 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center px-4">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl">Bienvenido</CardTitle>
-          <CardDescription>Inicia sesión en tu registro de ejercicios</CardDescription>
+        <CardTitle className="text-2xl">Welcome</CardTitle>
+        <CardDescription>Sign in to your exercise tracker</CardDescription>
         </CardHeader>
         <CardContent>
           <form action={action} className="grid gap-4">
@@ -39,7 +39,7 @@ export default function LoginPage() {
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="password">Contraseña</Label>
+              <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
                 name="password"
@@ -52,15 +52,15 @@ export default function LoginPage() {
               <p className="text-sm text-destructive text-center">{state.error}</p>
             )}
             <Button type="submit" disabled={isPending} className="w-full">
-              {isPending ? 'Entrando…' : 'Entrar'}
+              {isPending ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="justify-center">
           <p className="text-sm text-muted-foreground">
-            ¿No tienes cuenta?{' '}
+            Don't have an account?{' '}
             <Link href="/register" className="text-primary font-medium hover:underline">
-              Regístrate
+              Sign Up
             </Link>
           </p>
         </CardFooter>
