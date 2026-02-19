@@ -1,6 +1,6 @@
 'use client'
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
+import { Line, LineChart, CartesianGrid, XAxis, YAxis } from 'recharts'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   ChartContainer,
@@ -36,7 +36,7 @@ export function WeeklyProgress({ data }: { data: WeeklyData[] }) {
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[200px] w-full">
-          <BarChart data={data} margin={{ top: 4, right: 4, bottom: 4, left: -16 }}>
+          <LineChart data={data} margin={{ top: 4, right: 4, bottom: 4, left: -16 }}>
             <CartesianGrid vertical={false} stroke="oklch(100% 0 0 / 0.08)" />
             <XAxis
               dataKey="day"
@@ -60,8 +60,8 @@ export function WeeklyProgress({ data }: { data: WeeklyData[] }) {
                 />
               }
             />
-            <Bar dataKey="km" fill="var(--color-km)" radius={[4, 4, 0, 0]} />
-          </BarChart>
+            <Line dataKey="km" stroke="var(--color-km)" dot={{ r: 4 }} />
+          </LineChart>
         </ChartContainer>
       </CardContent>
     </Card>
